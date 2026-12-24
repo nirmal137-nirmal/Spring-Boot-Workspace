@@ -1,0 +1,10 @@
+Manifest-Version: 1.0
+Built-By: nirma
+Build-Jdk: 21.0.11
+Implementation-Title: Spring-Boot-Simple
+Implementation-Version: 0.0.1-SNAPSHOT
+Implementation-Vendor-Id: com.in
+Implementation-URL: https://projects.spring.io/spring-boot/#/spring-boot
+ -starter-parent/Spring-Boot-Simple
+Created-By: Maven Integration for Eclipse
+
