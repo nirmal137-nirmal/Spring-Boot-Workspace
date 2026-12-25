@@ -1,5 +1,6 @@
 package in.co.controller;
 
+
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -13,23 +14,22 @@ public class TestCtl {
 
 	@GetMapping
 	public String get() {
-		return "get Method..!";
+		return "get method..!";
 	}
 
 	@PostMapping
-	public String post() {
-		return "Post method...!";
-
+	public String submit() {
+		return "submit method..!";
 	}
 
 	@PutMapping
-	public String put() {
-		return "Put Method...!";
+	public String update() {
+		return "put method";
 	}
 
 	@DeleteMapping
 	public String delete() {
-		return "Delete Method...!";
+		return "delete method";
 	}
 
 }
