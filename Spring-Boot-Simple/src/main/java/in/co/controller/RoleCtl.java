@@ -72,7 +72,7 @@ public class RoleCtl extends BaseCtl {
 	
 
 	@GetMapping("get/{id}")
-	public ORSResponse save(@PathVariable long id) {
+	public ORSResponse get(@PathVariable long id) {
 
 		ORSResponse res = new ORSResponse();
 
