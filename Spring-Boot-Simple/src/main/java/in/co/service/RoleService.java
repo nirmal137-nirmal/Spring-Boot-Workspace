@@ -68,7 +68,7 @@ public class RoleService {
 	@Transactional(readOnly = true)
 	public RoleDTO findByName(String name) {
 
-		return dao.findByUniqueKey("name", name);
+		return dao.findByUniqueColumn("name", name);
 
 	}
 

@@ -13,6 +13,7 @@ import javax.persistence.criteria.Root;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
+import in.co.dto.RoleDTO;
 import in.co.dto.UserDTO;
 
 @Repository
@@ -24,7 +25,18 @@ public class UserDAO {
 	@Autowired
 	private RoleDAO roleDao;
 
+
+	public void populate(UserDTO dto) {
+
+		RoleDTO rdto = roleDao.findByPk(dto.getRoleId());
+
+		dto.setRoleName(rdto.getName());
+
+	}
+
 	public long add(UserDTO dto) {
+		
+		populate(dto);
 
 		entityManager.persist(dto);
 
@@ -32,6 +44,8 @@ public class UserDAO {
 	}
 
 	public void update(UserDTO dto) {
+		
+		populate(dto);
 		entityManager.merge(dto);
 	}
 
@@ -50,7 +64,7 @@ public class UserDAO {
 
 	}
 
-	public UserDTO findByUniqueKey(String attribute, Object value) {
+	public UserDTO findByUniqueColumn(String attribute, Object value) {
 
 		UserDTO dto = null;
 
@@ -76,5 +90,4 @@ public class UserDAO {
 
 	}
 
-	
 }

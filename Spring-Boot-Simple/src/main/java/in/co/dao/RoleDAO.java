@@ -48,7 +48,7 @@ public class RoleDAO {
 
 	}
 
-	public RoleDTO findByUniqueKey(String attribute, Object value) {
+	public RoleDTO findByUniqueColumn(String attribute, Object value) {
 
 		RoleDTO dto = null;
 
