@@ -1,5 +1,7 @@
 package in.co.controller;
 
+import java.util.List;
+
 import javax.validation.Valid;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -9,6 +11,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
 import form.RoleForm;
@@ -56,7 +59,7 @@ public class RoleCtl extends BaseCtl {
 	}
 
 	@GetMapping("delete/{ids}")
-	public ORSResponse save(@PathVariable long[] ids) {
+	public ORSResponse Delete(@PathVariable long[] ids) {
 
 		ORSResponse res = new ORSResponse();
 
@@ -69,7 +72,6 @@ public class RoleCtl extends BaseCtl {
 		return res;
 
 	}
-	
 
 	@GetMapping("get/{id}")
 	public ORSResponse get(@PathVariable long id) {
@@ -89,4 +91,25 @@ public class RoleCtl extends BaseCtl {
 
 	}
 
+	@RequestMapping(method = { RequestMethod.POST, RequestMethod.GET }, value = "/search/{pageNo}")
+	public ORSResponse search(@RequestBody RoleForm form, @PathVariable int pageNo) {
+
+		int pageSize = 5;
+
+		ORSResponse res = new ORSResponse();
+
+		RoleDTO dto = (RoleDTO) form.getDto();
+
+		List<RoleDTO> list = service.search(dto, pageNo, pageSize);
+
+		if (list.size() > 0) {
+			res.addData(list);
+			res.setSuccess(true);
+		} else {
+			res.addMessage("record not found");
+		}
+
+		return res;
+
+	}
 }
